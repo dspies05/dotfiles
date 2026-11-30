@@ -4,7 +4,7 @@ require('vis')
 
 -- global
 vis.events.subscribe(vis.events.INIT, function()
-	vis:command("set theme xbluloco")
+	vis:command("set theme bluloco")
 end)
 -- per-window
 vis.events.subscribe(vis.events.WIN_OPEN, function(win)
