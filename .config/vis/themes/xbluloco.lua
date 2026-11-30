@@ -20,7 +20,7 @@ local l = vis.lexers
 local bg        =  bright.white
 local fg        = "black"
 local comment   =  bright.black
-local keyword   = "cyan"
+local keyword   =  bright.blue
 local func      = "green"
 local property  = "yellow"
 local string    =  bright.yellow
@@ -28,7 +28,7 @@ local number    =  bright.magenta
 local constant  = "magenta"
 local tag       = "blue"
 local attribute = "yellow"
-local type      =  bright.red
+local type      = "red"
 local operator  =  bright.blue
 
 -- Default text
