@@ -4,7 +4,7 @@ require('vis')
 
 -- global
 vis.events.subscribe(vis.events.INIT, function()
-	vis:command("set theme caelus")
+	vis:command("set theme xbluloco")
 end)
 -- per-window
 vis.events.subscribe(vis.events.WIN_OPEN, function(win)
@@ -39,11 +39,3 @@ local lsp = require('plugins/vis-lspc')
 --lsp.ls_map.clangd = {
 --	formatting_options = {tabSize = 2, insertSpaces = false}
 --}
-lsp.ls_map.lua = {
-	name = 'lua-language-server',
-	cmd = 'lua-language-server',
-	settings = {
-		Lua = {diagnostics = { globals = {'vis'}}, telemetry = {enable = false}},
-	},
-	formatting_options = {tabSize = 2, insertSpaces = true},
-}
