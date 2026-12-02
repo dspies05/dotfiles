@@ -9,7 +9,6 @@
     padding: 0 8px;
 }
 
-#workspaces,
 #clock,
 #cpu,
 #memory,
@@ -19,4 +18,11 @@
 #bluetooth,
 #tray {
     margin: 0 6px;
+}
+
+#workspaces{
+    font-weight: bold;
+}
+#workspaces button.active {
+    color: #d52754;
 }
