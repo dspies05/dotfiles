@@ -1,4 +1,3 @@
-
 {
     "layer": "top",
     "position": "top",
@@ -26,15 +25,12 @@
     ],
 
     "hyprland/workspaces": {
-        "format": "{icon}",
+        "format": "{id}",
         "on-click": "activate",
-        "format-icons": {
-            "1": "1",
-            "2": "2",
-            "3": "3",
-            "4": "4",
-        },
         "update-active-window": true,
+        "persistent-workspaces":{
+            "*": [1, 2, 3, 4]
+        },
     },
 
     "hyprland/window": {
@@ -61,10 +57,10 @@
     },
 
     "bluetooth": {
-        "format": "",
-        "format-disabled": " no",
-        "format-connected": " {num_connections}",
-        "format-connected-battery": " {device_alias} {device_battery_percentage}%",
+        "format": "󰂯 on",
+        "format-disabled": "󰂯 off",
+        "format-connected": "󰂯 {num_connections}",
+        "format-connected-battery": "󰂯 {device_alias} {device_battery_percentage}%",
         "tooltip": true,
         "tooltip-format": "{controller_alias}\n{num_connections} connected",
         "on-click": "blueman-manager",

@@ -1,28 +1,143 @@
+/* Scarlet Mist — Clean Minimal Waybar Theme */
+
 * {
-    font-family: "JetBrainsMono Nerd Font", "Font Awesome 6 Free", sans-serif;
+    font-family: "JetBrainsMono Nerd Font", "Symbols Nerd Font", sans-serif;
     font-size: 13px;
+    font-weight: 600;
+    border: none;
+    border-radius: 0;
+    min-height: 0;
 }
 
-.modules-left,
-.modules-center,
-.modules-right {
-    padding: 0 8px;
+window#waybar {
+    /* Soft misty blush with dark plum ink so text stays crisp over bright clouds */
+    background-color: rgba(252, 236, 236, 0.78);
+    color: #2b1116;
+    border-bottom: 1px solid rgba(185, 38, 52, 0.22);
 }
 
-#clock,
+tooltip {
+    background-color: #240d12;
+    color: #fdf2f2;
+    border: 1px solid rgba(214, 54, 68, 0.55);
+    border-radius: 10px;
+}
+
+tooltip label {
+    padding: 4px 8px;
+}
+
+/* Workspaces */
+#workspaces {
+    margin-left: 10px;
+}
+
+#workspaces button {
+    padding: 0 9px;
+    margin: 5px 2px;
+    border-radius: 8px;
+    color: #6e363e;
+    background-color: transparent;
+    transition: all 0.15s ease;
+}
+
+#workspaces button:hover {
+    background-color: rgba(214, 54, 68, 0.14);
+    color: #2b1116;
+}
+
+#workspaces button.active {
+    background-color: #c92a3b;
+    color: #fffafa;
+}
+
+#workspaces button.urgent {
+    background-color: #7c1624;
+    color: #fffafa;
+}
+
+/* Active Window */
+#window {
+    padding: 0 10px;
+    color: #5c2a32;
+    font-weight: 500;
+}
+
+window#waybar.empty #window {
+    background-color: transparent;
+    padding: 0;
+}
+
+/* Center Clock */
+#clock {
+    padding: 0 14px;
+    margin: 5px 0;
+    border-radius: 9px;
+    background-color: rgba(255, 255, 255, 0.52);
+    color: #260d12;
+    font-weight: 700;
+}
+
+/* Right Modules */
 #cpu,
 #memory,
-#battery,
+#bluetooth,
 #network,
 #pulseaudio,
-#bluetooth,
+#backlight,
+#battery,
 #tray {
-    margin: 0 6px;
+    padding: 0 9px;
+    margin: 5px 1px;
+    border-radius: 8px;
+    color: #2b1116;
+    background-color: transparent;
+    transition: background-color 0.15s ease, color 0.15s ease;
 }
 
-#workspaces{
-    font-weight: bold;
+#cpu:hover,
+#memory:hover,
+#bluetooth:hover,
+#network:hover,
+#pulseaudio:hover,
+#backlight:hover,
+#battery:hover {
+    background-color: rgba(201, 42, 59, 0.12);
 }
-#workspaces button.active {
-    color: #d52754;
+
+/* Subtle Status Accents */
+#bluetooth.disabled,
+#network.disconnected {
+    color: #8f4a52;
+}
+
+#pulseaudio.muted {
+    color: #8f4a52;
+}
+
+#battery.charging,
+#battery.plugged {
+    color: #1f6e4a;
+}
+
+#battery.warning:not(.charging) {
+    color: #b54717;
+}
+
+#battery.critical:not(.charging) {
+    background-color: #c92a3b;
+    color: #fffafa;
+}
+
+#tray {
+    margin-right: 10px;
+    padding: 0 6px;
+}
+
+#tray > .passive {
+    -gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+    -gtk-icon-effect: highlight;
 }

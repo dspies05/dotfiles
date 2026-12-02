@@ -23,7 +23,9 @@ hl.config({
 -- Start applications
 
 hl.on("hyprland.start", function()
-    hl.exec_cmd("hyprpaper && hyprctl hyprpaper wallpaper ', ~/Pictures/weebshit.jpg, cover'")
-    hl.exec_cmd("waybar && kitty")
+  hl.exec_cmd("hyprpaper")
+  hl.exec_cmd("hyprctl hyprpaper wallpaper ', ~/Pictures/weebshit.jpg, cover'")
+  hl.exec_cmd("waybar")
+  hl.exec_cmd("kitty")
 end)
 
