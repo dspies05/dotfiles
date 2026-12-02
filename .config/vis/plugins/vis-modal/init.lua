@@ -25,32 +25,25 @@ M.MODES = MODES
 
 local STYLES = {
 	[vis.modes.NORMAL] = {
-		REGULAR = 'fore:black,back:yellow',
-		INVERTED = 'fore:black,back:yellow,reverse',
+		REGULAR = 'fore:green,back:15',
 	},
 	[vis.modes.INSERT] = {
-		REGULAR = 'fore:black,back:green',
-		INVERTED = 'fore:black,back:green,reverse',
+		REGULAR = 'fore:red,back:15',
 	},
 	[vis.modes.VISUAL] = {
-		REGULAR = 'fore:black,back:magenta',
-		INVERTED = 'fore:black,back:magenta,reverse',
+		REGULAR = 'fore:magenta,back:15',
 	},
 	[vis.modes.REPLACE] = {
-		REGULAR = 'fore:black,back:blue',
-		INVERTED = 'fore:black,back:blue,reverse',
+		REGULAR = 'fore:blue,back:15',
 	},
 	[vis.modes.VISUAL_LINE] = {
-		REGULAR = 'fore:black,back:magenta',
-		INVERTED = 'fore:black,back:magenta,reverse',
+		REGULAR = 'fore:magenta,back:15',
 	},
 	[vis.modes.OPERATOR_PENDING] = {
 		REGULAR = 'fore:black,back:blue',
-		INVERTED = 'fore:black,back:blue,reverse',
 	},
 	UNFOCUSED = {
-		REGULAR = 'fore:black,back:white',
-		INVERTED = 'fore:black,back:white,reverse',
+		REGULAR = 'fore:black:back:15',
 	},
 }
 M.STYLES = STYLES
@@ -80,18 +73,13 @@ vis.events.subscribe(vis.events.WIN_STATUS, function(win)
 	for win in vis:windows() do
 		if win == vis.win then
 			win:style_define(MODAL_STYLE,						STYLES[vis.mode].REGULAR)
-			win:style_define(MODAL_STYLE_INVERTED,	STYLES[vis.mode].INVERTED)
 		else
 			win:style_define(MODAL_STYLE,						STYLES.UNFOCUSED.REGULAR)
-			win:style_define(MODAL_STYLE_INVERTED,	STYLES.UNFOCUSED.INVERTED)
 		end
 	end
 
 	for i=0,win.width do
 		win:style_pos(MODAL_STYLE, i, win.height - 1)
-	end
-	for i=string.len(vmode),string.len(vmode)+string.len(filename)-1 do
-		win:style_pos(MODAL_STYLE_INVERTED, i, win.height - 1)
 	end
 end)
 
