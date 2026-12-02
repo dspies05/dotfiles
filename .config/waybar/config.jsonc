@@ -43,34 +43,26 @@
     },
 
     "clock": {
-        "format": "  {:%H:%M}",
-        "format-alt": "  {:%A, %d %B %Y}",
+        "format": "{:%a %d/%m/%Y %H:%M}",
         "tooltip": true,
         "on-click": "gnome-calendar"
     },
 
     "cpu": {
-        "format": "  {usage}%",
+        "format": "  {usage}%",
         "tooltip": true,
         "on-click": "gnome-system-monitor"
     },
 
     "memory": {
-        "format": "▦  {percentage}%",
+        "format": "  {percentage}%",
         "tooltip": true,
         "on-click": "gnome-system-monitor"
     },
 
-    "temperature": {
-        "format": "  {temperatureC}°C",
-        "critical-threshold": 80,
-        "format-critical": "  {temperatureC}°C",
-        "tooltip": true
-    },
-
     "bluetooth": {
         "format": "",
-        "format-disabled": "",
+        "format-disabled": " no",
         "format-connected": " {num_connections}",
         "format-connected-battery": " {device_alias} {device_battery_percentage}%",
         "tooltip": true,
@@ -89,7 +81,7 @@
 
     "pulseaudio": {
         "format": "{icon}  {volume}%",
-        "format-muted": "  Muted",
+        "format-muted": "",
         "format-icons": {
             "default": ["", "", ""]
         },
