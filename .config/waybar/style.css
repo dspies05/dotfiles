@@ -13,7 +13,6 @@ window#waybar {
     /* Soft misty blush with dark plum ink so text stays crisp over bright clouds */
     background-color: rgba(252, 236, 236, 0.78);
     color: #2b1116;
-    border-bottom: 1px solid rgba(185, 38, 52, 0.22);
 }
 
 tooltip {
@@ -72,8 +71,6 @@ window#waybar.empty #window {
 #clock {
     padding: 0 14px;
     margin: 5px 0;
-    border-radius: 9px;
-    background-color: rgba(255, 255, 255, 0.52);
     color: #260d12;
     font-weight: 700;
 }
