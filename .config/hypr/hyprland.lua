@@ -6,15 +6,7 @@
 
 require("binds")
 require("style")
-
--- Monitor
-
-hl.monitor({
-    output   = "",
-    mode     = "preferred",
-    position = "auto",
-    scale    = 1,
-})
+require("monitor")
 
 -- German keyboard
 
@@ -31,6 +23,7 @@ hl.config({
 -- Start applications
 
 hl.on("hyprland.start", function()
-    hl.exec_cmd("waybar")
+    hl.exec_cmd("hyprpaper && hyprctl hyprpaper wallpaper ', ~/Pictures/weebshit.jpg, cover'")
+    hl.exec_cmd("waybar && kitty")
 end)
 
