@@ -25,25 +25,25 @@ M.MODES = MODES
 
 local STYLES = {
 	[vis.modes.NORMAL] = {
-		REGULAR = 'fore:green,back:15',
+		REGULAR = 'fore:#23974A,back:#F9F9F9',
 	},
 	[vis.modes.INSERT] = {
-		REGULAR = 'fore:red,back:15',
+		REGULAR = 'fore:#D52753,back:#F9F9F9',
 	},
 	[vis.modes.VISUAL] = {
-		REGULAR = 'fore:magenta,back:15',
+		REGULAR = 'fore:#823FF1,back:#F9F9F9',
 	},
 	[vis.modes.REPLACE] = {
-		REGULAR = 'fore:blue,back:15',
+		REGULAR = 'fore:#275FE4,back:#F9F9F9',
 	},
 	[vis.modes.VISUAL_LINE] = {
-		REGULAR = 'fore:magenta,back:15',
+		REGULAR = 'fore:#823FF1,back:#F9F9F9',
 	},
 	[vis.modes.OPERATOR_PENDING] = {
-		REGULAR = 'fore:black,back:blue',
+		REGULAR = 'fore:#0098DD,back:#F9F9F9',
 	},
 	UNFOCUSED = {
-		REGULAR = 'fore:black:back:15',
+		REGULAR = 'fore:black:back:#F9F9F9',
 	},
 }
 M.STYLES = STYLES
