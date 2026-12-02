@@ -14,12 +14,7 @@ vis.events.subscribe(vis.events.WIN_OPEN, function(win)
 	vis:command("set showtabs false")
 	vis:command("set expandtab on")
 	vis:command("set shell /usr/bin/env sh")
-	vis:map(vis.modes.VISUAL," y", '"+y"')
-	vis:map(vis.modes.NORMAL, " fm", function()
-		vis:command("open .")
-		vis:feedkeys("<C-w>k")
-		vis:command("wq!")
-	end, "")
+	vis:command("set escdelay 25")
 end)
 
 								-- plugins --
