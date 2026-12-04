@@ -81,8 +81,6 @@
             "default": ["", "", ""]
         },
         "on-click": "pavucontrol",
-        "on-click-right": "pamixer -t",
-        "scroll-step": 5
     },
 
     "backlight": {
