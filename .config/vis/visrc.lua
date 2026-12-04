@@ -1,6 +1,6 @@
 require('vis')
 
-								-- config --
+-- config --
 
 -- global
 vis.events.subscribe(vis.events.INIT, function()
@@ -18,7 +18,7 @@ vis.events.subscribe(vis.events.WIN_OPEN, function(win)
 	vis:command("set escdelay 25")
 end)
 
-								-- plugins --
+-- plugins --
 
 -- vis-autoclose
 local autoclose = require('plugins/vis-autoclose')
@@ -30,6 +30,6 @@ colorizer.six   = true
 local completefilename = require('plugins/complete-filename')
 -- vis-lspc
 local lsp = require('plugins/vis-lspc')
---lsp.ls_map.clangd = {
---	formatting_options = {tabSize = 2, insertSpaces = false}
---}
+lsp.ls_map.clangd = {
+	formatting_options = {tabSize = 4, insertSpaces = false}
+}

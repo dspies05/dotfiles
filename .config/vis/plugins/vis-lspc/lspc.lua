@@ -11,13 +11,21 @@ local lspc = {
   -- mapping language server names to their state tables
   running = {},
   open_files = {},
+
   name = 'vis-lspc',
   version = '0.1.8',
+
   -- write log messages to lspc.log_file
   logging = false,
   log_file = nil,
+
   -- automatically start a language server when a new window is opened
   autostart = true,
+
+  --- prepend a command prefix when starting a  language server
+  -- e.g. use ls_command_prefix = "setsid" to start the language server in a new session
+  ls_command_prefix = '',
+
   -- program used to let the user make choices
   -- The available choices are passed to <menu_cmd> on stdin separated by '\n'
   menu_cmd = 'vis-menu -l 10',
@@ -28,9 +36,6 @@ local lspc = {
 
   -- should diagnostics be highlighted if available
   highlight_diagnostics = 'line',
-  -- style id used by lspc to register the style used to highlight diagnostics
-  -- by default win.STYLE_LEXER_MAX is used (the last style id available for the lexer styles). See vis/ui.h.
-  diagnostic_style_id = nil,
   -- styles used by lspc to highlight the diagnostic range
   -- must be set by the user
   diagnostic_styles = {
@@ -84,6 +89,11 @@ local lspc = {
 -- check if fzf is available and use fzf instead of vis-menu per default
 if os.execute('type fzf >/dev/null 2>/dev/null') then
   lspc.menu_cmd = 'fzf'
+end
+
+-- check if setsid is available and prefix all language servers to survive Strg+C
+if os.execute('type setsid >/dev/null 2>/dev/null') then
+  lspc.ls_command_prefix = 'setsid'
 end
 
 local supported_markup_kind = {'markdown'}

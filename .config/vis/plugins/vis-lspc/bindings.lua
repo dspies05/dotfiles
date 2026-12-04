@@ -78,7 +78,7 @@ vis:map(vis.modes.NORMAL, 'K', function()
   vis:command('lspc-hover')
 end, 'lspc: hover over current position')
 
-vis:map(vis.modes.NORMAL, '<C-K>', function()
+vis:map(vis.modes.NORMAL, '<M-C-k>', function()
   vis:command('lspc-signature-help')
 end, 'lspc: signature help')
 
