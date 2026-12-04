@@ -7,13 +7,13 @@ local mainMod = "SUPER"
 
 -- =========================
 
-hl.bind(mainMod .. " + " .. "RETURN", hl.dsp.exec_cmd("kitty"))
+hl.bind(mainMod .. " + " .. "RETURN", hl.dsp.exec_cmd("foot"))
 
-hl.bind(mainMod .. " + " .. "E", hl.dsp.exec_cmd("thunar"))
+hl.bind(mainMod .. " + " .. "E", hl.dsp.exec_cmd("dolphin"))
 
 hl.bind(mainMod .. " + " .. "B", hl.dsp.exec_cmd("firefox"))
 
-hl.bind(mainMod .. " + " .. "D", hl.dsp.exec_cmd("wofi --show drun"))
+hl.bind(mainMod .. " + " .. "D", hl.dsp.exec_cmd("hyprlauncher"))
 
 -- =========================
 
