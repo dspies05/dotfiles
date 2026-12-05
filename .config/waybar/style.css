@@ -58,6 +58,7 @@ window#waybar {
 #network,
 #pulseaudio,
 #backlight,
+#power-profiles-daemon,
 #battery,
 #tray {
     padding: 0 9px;
