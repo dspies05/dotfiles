@@ -23,7 +23,9 @@ hl.config({
 -- Start applications
 
 hl.on("hyprland.start", function()
-  hl.exec_cmd("hyprpaper")
   hl.exec_cmd("waybar")
+  hl.exec_cmd("hyprpaper")
+  hl.exec_cmd("hypridle")
+  hl.exec_cmd("sytemctl --user enable --now hyprpolkitagent")
 end)
 
