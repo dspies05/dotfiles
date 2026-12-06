@@ -78,7 +78,7 @@
     "tooltip-format-disconnected": "Disconnected",
     "max-length": 50,
     "tooltip": true,
-    "on-click": ""
+    "on-click": "sh -c 'foot nmtui'"
     },
 
     "pulseaudio": {
