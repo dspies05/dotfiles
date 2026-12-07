@@ -1,8 +1,6 @@
 {
     "layer": "top",
     "position": "top",
-    "height": 34,
-    "spacing": 8,
 
     "modules-left": [
         "hyprland/workspaces",
@@ -16,10 +14,10 @@
     "modules-right": [
         "cpu",
         "memory",
-        "bluetooth",
-        "network",
         "pulseaudio",
         "backlight",
+        "bluetooth",
+        "network",
         "power-profiles-daemon",
         "battery",
         "tray"
@@ -92,8 +90,8 @@
 
     "backlight": {
         "format": "  {percent}%",
-        "on-scroll-up": "brightnessctl set +5%",
-        "on-scroll-down": "brightnessctl --min-value=10 set 5%-"
+        "on-scroll-up": "brightnessctl set +2%",
+        "on-scroll-down": "brightnessctl --min-value=5 set 2%-"
     },
 
 "power-profiles-daemon": {
