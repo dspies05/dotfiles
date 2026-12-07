@@ -67,8 +67,8 @@
 
     "network": {
     "format": "{ifname}",
-    "format-wifi": "󰖩 ",
-    "format-ethernet": " ",
+    "format-wifi": "󰖩",
+    "format-ethernet": "",
     "format-disconnected": "󰖪",
     "tooltip-format": " {ifname} via {gwaddri}",
     "tooltip-format-wifi": "󰖩  {ifname} @ {essid}\nIP: {ipaddr}\nStrength: {signalStrength}%\nFreq: {frequency}GHz\nUp: {bandwidthUpBits} Down: {bandwidthDownBits}",
