@@ -2,24 +2,23 @@
 
 * {
     font-family: "JetBrainsMono Nerd Font", "Symbols Nerd Font", sans-serif;
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 600;
 }
 
 window#waybar {
-    /* Soft misty blush with dark plum ink so text stays crisp over bright clouds */
     background-color: rgba(252, 236, 236, 0.78);
     color: #2b1116;
 }
 
 /* Workspaces */
 #workspaces {
-    margin-left: 10px;
+    margin-left: 6px;
 }
 
 #workspaces button {
-    padding: 0 9px;
-    margin: 5px 2px;
+    padding: 0 6px;
+    margin: 3px 1px;
     border-radius: 8px;
     color: #6e363e;
     background-color: transparent;
@@ -28,7 +27,6 @@ window#waybar {
 
 #workspaces button:hover {
     background-color: rgba(214, 54, 68, 0.14);
-    color: #2b1116;
 }
 
 #workspaces button.active {
@@ -72,6 +70,7 @@ window#waybar {
 #network:hover,
 #pulseaudio:hover,
 #backlight:hover,
+#power-profiles-daemon:hover,
 #battery:hover {
     background-color: rgba(201, 42, 59, 0.12);
 }
