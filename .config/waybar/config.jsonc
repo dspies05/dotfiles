@@ -12,6 +12,7 @@
     ],
 
     "modules-right": [
+		"mpris",
         "cpu",
         "memory",
         "pulseaudio",
@@ -78,6 +79,21 @@
     "tooltip": true,
     "on-click": "sh -c 'foot nmtui'"
     },
+
+	"mpris": {
+    "format": "{player_icon} {title} - {artist}",
+    "format-paused": "{status_icon} {title} - {artist}",
+    "player-icons": {
+        "default": ""
+    },
+    "status-icons": {
+        "playing": "▶",
+        "paused": "⏸"
+    },
+    "on-click": "playerctl play-pause",
+    "on-scroll-up": "playerctl next",
+    "on-scroll-down": "playerctl previous"
+	},
 
     "pulseaudio": {
         "format": "{icon} {volume}%",
