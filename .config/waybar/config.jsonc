@@ -44,13 +44,13 @@
     },
 
     "cpu": {
-        "format": "  {usage}%",
+        "format": " {usage}%",
         "tooltip": true,
         "on-click": ""
     },
 
     "memory": {
-        "format": "  {percentage}%",
+        "format": " {percentage}%",
         "tooltip": true,
         "on-click": ""
     },
@@ -80,8 +80,8 @@
     },
 
     "pulseaudio": {
-        "format": "{icon}  {volume}%",
-        "format-muted": "  0%" ,
+        "format": "{icon} {volume}%",
+        "format-muted": " 0%" ,
         "format-icons": {
             "default": ["", "", ""]
         },
@@ -89,7 +89,7 @@
     },
 
     "backlight": {
-        "format": "  {percent}%",
+        "format": " {percent}%",
         "on-scroll-up": "brightnessctl set +2%",
         "on-scroll-down": "brightnessctl --min-value=5 set 2%-"
     },
@@ -109,8 +109,8 @@
   },
 
     "battery": {
-        "format": "{icon}  {capacity}%",
-        "format-charging": "  {capacity}%",
+        "format": "{icon} {capacity}%",
+        "format-charging": " {capacity}%",
         "format-icons": [
             "",
             "",
