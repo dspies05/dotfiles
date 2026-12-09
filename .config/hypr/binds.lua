@@ -8,7 +8,7 @@ if term == nil then
 	term = "foot"
 end
 if browser == nil then
-	browser = "firefox"
+	browser = "librewolf"
 end
 if launcher == nil then
 	launcher = "hyprlauncher"
