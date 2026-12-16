@@ -37,8 +37,6 @@ window#waybar {
 }
 
 /* Right Modules */
-#cpu,
-#memory,
 #bluetooth,
 #network,
 #mpris,
@@ -52,8 +50,6 @@ window#waybar {
     color: #303030;
 }
 
-#cpu:hover,
-#memory:hover,
 #bluetooth:hover,
 #network:hover,
 #mpris:hover,
@@ -72,20 +68,20 @@ tooltip label {
 #pulseaudio.muted,
 #bluetooth.disabled,
 #network.disconnected {
-    color: #888888;
+    color: #880000;
 }
 
 #battery.charging,
 #battery.plugged {
-    color: #555555;
+    color: #008800;
 }
 
 #battery.warning:not(.charging) {
-    color: #777777;
+    color: #880000;
 }
 
 #battery.critical:not(.charging) {
-    background-color: #444444;
+    background-color: #880000;
     color: #ffffff;
 }
 
