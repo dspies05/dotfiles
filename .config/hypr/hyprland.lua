@@ -20,13 +20,46 @@ hl.config({
     },
 })
 
--- Start applications
+local function start_hyprpaper() -- workaround on guix
+    local mesa = "/gnu/store/wp8xhcd62rrpdffl60ixgyrp2j0jindm-mesa-26.2.6/lib/"
+    local egl = mesa .. "libEGL.so.1.0.0"
+    local gles = mesa .. "libGLESv2.so.2"
 
+    local function exists(path)
+        local file = io.open(path, "r")
+        if not file then return false end
+        file:close()
+        return true
+    end
+
+    if exists(egl) and exists(gles) then
+        hl.exec_cmd("env LD_PRELOAD=" .. egl .. ":" .. gles .. " hyprpaper")
+    else
+        hl.exec_cmd("hyprpaper")
+    end
+end
+
+local function start_polkit_agent()
+    local file = assert(io.open("/proc/1/comm", "r"))
+    local init = file:read("*l")
+    file:close()
+
+    if init == "systemd" then
+        hl.exec_cmd("systemctl --user start hyprpolkitagent.service")
+    elseif init == "shepherd" then
+        hl.exec_cmd("/run/current-system/profile/libexec/hyprpolkitagent")
+    else
+        error("Unsupported init system: " .. tostring(init))
+    end
+end
+
+-- Start applications
 hl.on("hyprland.start", function()
   hl.exec_cmd("waybar")
-  hl.exec_cmd("hyprpaper")
+  start_hyprpaper()
   hl.exec_cmd("hyprsunset")
   hl.exec_cmd("hypridle")
-  hl.exec_cmd("sytemctl --user enable --now hyprpolkitagent")
+  start_polkit_agent()
 end)
+
 
