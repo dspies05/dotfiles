@@ -9,7 +9,7 @@ end)
 -- per-window
 vis.events.subscribe(vis.events.WIN_OPEN, function(win)
 	vis:command("set tabwidth 4")
-	vis:command("set numbers true")
+	vis:command("set rn true")
 	vis:command("set autoindent true")
 	vis:command("set showspaces false")
 	vis:command("set showtabs true")
