@@ -9,6 +9,7 @@
              (gnu services networking)
              (dev c)
              (de apps)
+             (de greet)
              (de wm hyprland)
              (nongnu packages linux)
              )
@@ -27,7 +28,18 @@
                           "openssh"
                           "dbus"
                           "fish")))
+;; Before (operating-system ...)
+(define root-mapping
+  (mapped-device
+    (source (uuid "3b022668-74f7-48b6-9d4b-8c6b8c66fedb"))
+    (target "cryptroot")
+    (type luks-device-mapping)))
 
+(define home-mapping
+  (mapped-device
+    (source (uuid "c9e09280-c494-4967-80d5-780a5a4810e7"))
+    (target "crypthome")
+    (type luks-device-mapping)))
 
 (operating-system
 
@@ -46,28 +58,20 @@
                 (targets '("/boot/efi"))))
 
   ;; LUKS devices
-  (mapped-devices (list (mapped-device
-                          (source (uuid "3b022668-74f7-48b6-9d4b-8c6b8c66fedb"))
-                          (target "cryptroot")
-                          (type luks-device-mapping))
-
-                        (mapped-device
-                          (source (uuid "c9e09280-c494-4967-80d5-780a5a4810e7"))
-                          (target "crypthome")
-                          (type luks-device-mapping))))
+  (mapped-devices (list root-mapping home-mapping))
 
   ;; Filesystems
   (file-systems (cons* (file-system
                          (device (file-system-label "root"))
                          (mount-point "/")
                          (type "ext4")
-                         (dependencies mapped-devices))
+                         (dependencies (list root-mapping)))
 
                        (file-system
                          (device (file-system-label "home"))
                          (mount-point "/home")
                          (type "ext4")
-                         (dependencies mapped-devices))
+                         (dependencies (list home-mapping)))
 
                        (file-system
                          (device (file-system-label "EFI"))
@@ -85,13 +89,14 @@
 
 
   (packages (append base-packages
+					greet-packages
 					%c-dev-packages
 					%wm-packages
 					%apps-packages 
 					%base-packages))
 
   (services
-   (append %base-services ;%wm-services
+   (append %base-services greet-services ;%wm-services
            (list (service network-manager-service-type)
                  (service wpa-supplicant-service-type)
                  (service elogind-service-type)

@@ -8,6 +8,7 @@
           "bluedevil"
           "pavucontrol"
           "librewolf"
-          "mpv")
+          "mpv"
+          "yazi")
         ))
 
