@@ -1,40 +1,30 @@
 (define-module (de wm hyprland)
   #:use-module (gnu)
-  #:use-module (gnu services)
-  #:use-module (gnu services dbus)
-  #:use-module (gnu services desktop)
-  #:use-module (gnu services pm)
   #:export (%wm-packages
-            %wm-services)
+            )
 )
 
 (define %wm-packages
-  (list (specification->package "mesa")
-        (specification->package "font-awesome")
-        (specification->package "font-jetbrains-mono")
-        (specification->package "font-nerd-symbols")
-        (specification->package "hyprland")
-        (specification->package "hyprpaper")
-        (specification->package "hyprlock")
-        (specification->package "hypridle")
-        (specification->package "hyprsunset")
-        (specification->package "bibata-cursor-theme")
-        (specification->package "brightnessctl")
-        (specification->package "playerctl")
-        (specification->package "waybar")
-        (specification->package "mako")
-        (specification->package "wl-clipboard")
-        (specification->package "grim")
-        (specification->package "slurp")
-        (specification->package "xdg-desktop-portal-hyprland")
-        (specification->package "foot")
-))
-
-(define %wm-services
-  (list (service elogind-service-type)
-	(service dbus-root-service-type)
-	(service polkit-service-type)
-        (service bluetooth-service-type)
-        (service power-profiles-daemon-service-type)
+  (map specification->package 
+        '(
+          "font-jetbrains-mono"
+          "font-nerd-symbols"
+          "xorg-server-xwayland"
+          "hyprland"
+          "hyprpaper"
+          "egl-wayland"
+          "hyprlock"
+          "hypridle"
+          "hyprsunset"
+          "bibata-cursor-theme"
+          "brightnessctl"
+          "playerctl"
+          "waybar"
+          "mako"
+          "wl-clipboard"
+          "grim"
+          "slurp"
+          "xdg-desktop-portal-hyprland"
+          "foot")
 ))
 

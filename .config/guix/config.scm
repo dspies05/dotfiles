@@ -1,27 +1,33 @@
 (use-modules (gnu)
              (gnu system)
              (gnu system file-systems)
+             (gnu packages shells)
              (gnu services)
              (gnu services dbus)
              (gnu services desktop)
              (gnu services pm)
-             (gnu packages shells)
-             (gnu packages file)
-             (gnu packages admin)
-             (gnu packages gnupg)
-             (gnu packages text-editors)
-             (gnu packages vim)
-             (gnu packages wget)
-             (gnu packages version-control)
-             (gnu packages tmux)
-             (gnu packages man)
-             (gnu packages ssh)
              (gnu services networking)
              (dev c)
              (de apps)
              (de wm hyprland)
              (nongnu packages linux)
-             (nonguix channels))
+             )
+
+(define base-packages (map specification->package
+                        '("fastfetch"
+                          "file"
+                          "tree"
+                          "gnupg"
+                          "vis"
+                          "vim"
+                          "wget"
+                          "git"
+                          "tmux"
+                          "man-db"
+                          "openssh"
+                          "dbus"
+                          "fish")))
+
 
 (operating-system
 
@@ -73,20 +79,16 @@
   (users (cons (user-account
                  (name "moby")
                  (group "users")
+                 (shell (file-append fish "/bin/fish"))
                  (supplementary-groups '("wheel" "netdev" "audio" "video")))
                %base-user-accounts))
 
-  (packages (append (list file
-                          tree
-                          gnupg
-                          vis
-                          vim
-                          wget
-                          git
-                          tmux
-                          man-db
-                          openssh
-                         fish) %c-dev-packages %wm-packages %apps-packages %base-packages))
+
+  (packages (append base-packages
+					%c-dev-packages
+					%wm-packages
+					%apps-packages 
+					%base-packages))
 
   (services
    (append %base-services ;%wm-services
